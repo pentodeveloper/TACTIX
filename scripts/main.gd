@@ -98,8 +98,9 @@ func _add_tree(pos: Vector3) -> void:
 	trunk.material_override = bark
 	add_child(trunk)
 	var crown := MeshInstance3D.new()
-	var cone := ConeMesh.new()
-	cone.radius = 1.25
+	var cone: CylinderMesh = CylinderMesh.new()
+	cone.top_radius = 0.0
+	cone.bottom_radius = 1.25
 	cone.height = 3.2
 	crown.mesh = cone
 	crown.position = pos + Vector3(0, 2.8, 0)
