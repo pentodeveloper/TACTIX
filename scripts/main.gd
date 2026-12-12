@@ -37,7 +37,14 @@ func _setup_world() -> void:
 	var world_env := WorldEnvironment.new()
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_SKY
-	environment.sky = Sky.new()
+	var sky := Sky.new()
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color(0.12, 0.25, 0.38)
+	sky_material.sky_horizon_color = Color(0.72, 0.78, 0.78)
+	sky_material.ground_bottom_color = Color(0.20, 0.25, 0.22)
+	sky_material.ground_horizon_color = Color(0.48, 0.54, 0.48)
+	sky.sky_material = sky_material
+	environment.sky = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color(0.55, 0.64, 0.68)
 	environment.ambient_light_energy = 0.8
