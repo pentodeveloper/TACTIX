@@ -20,6 +20,7 @@ func _ready() -> void:
 
 func _setup_input() -> void:
 	var bindings := {
+		"jump": KEY_SPACE,
 		"move_forward": KEY_W,
 		"move_back": KEY_S,
 		"move_left": KEY_A,
@@ -109,7 +110,7 @@ func _add_tree(pos: Vector3) -> void:
 
 func _spawn_drones() -> void:
 	for i in range(7):
-		var drone := Node3D.new()
+		var drone := StaticBody3D.new()
 		drone.set_script(DRONE_SCRIPT)
 		drone.position = Vector3(randf_range(-13, 13), randf_range(2.5, 5.5), randf_range(-42, -15))
 		drone.set_meta("game", self)
