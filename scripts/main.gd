@@ -12,10 +12,25 @@ var objective: Label
 var started := false
 
 func _ready() -> void:
+	_setup_input()
 	_setup_world()
 	_setup_player()
 	_setup_ui()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _setup_input() -> void:
+	var bindings := {
+		"move_forward": KEY_W,
+		"move_back": KEY_S,
+		"move_left": KEY_A,
+		"move_right": KEY_D
+	}
+	for action in bindings:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		var key_event := InputEventKey.new()
+		key_event.physical_keycode = bindings[action]
+		InputMap.action_add_event(action, key_event)
 
 func _setup_world() -> void:
 	var world_env := WorldEnvironment.new()
@@ -27,13 +42,11 @@ func _setup_world() -> void:
 	environment.ambient_light_energy = 0.8
 	world_env.environment = environment
 	add_child(world_env)
-
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -32, 0)
 	sun.light_energy = 1.25
 	sun.shadow_enabled = true
 	add_child(sun)
-
 	_add_box(Vector3(0, -0.5, 0), Vector3(220, 1, 220), Color(0.27, 0.34, 0.27))
 	for i in range(34):
 		var x := randf_range(-48, 48)
@@ -115,32 +128,27 @@ func _setup_ui() -> void:
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(root)
-
 	var top := Label.new()
 	top.text = "TACTIX  /  TRAINING                                      SECTOR 07"
 	top.position = Vector2(24, 20)
 	top.add_theme_font_size_override("font_size", 18)
 	root.add_child(top)
-
 	objective = Label.new()
 	objective.text = "Найди учебные дроны"
 	objective.position = Vector2(24, 52)
 	objective.add_theme_color_override("font_color", Color(0.65, 0.88, 0.94))
 	root.add_child(objective)
-
 	hud = Label.new()
 	hud.text = "ЗДОРОВЬЕ  100                         СЧЁТ  0000"
 	hud.position = Vector2(24, 660)
 	hud.add_theme_font_size_override("font_size", 20)
 	root.add_child(hud)
-
 	var controls := Label.new()
 	controls.text = "WASD — движение  |  Мышь — обзор  |  Space — прыжок  |  Shift — бег  |  ЛКМ — импульс"
 	controls.position = Vector2(24, 690)
 	controls.add_theme_font_size_override("font_size", 12)
 	controls.add_theme_color_override("font_color", Color(0.72, 0.78, 0.8))
 	root.add_child(controls)
-
 	menu = PanelContainer.new()
 	menu.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	menu.custom_minimum_size = Vector2(430, 270)
