@@ -22,6 +22,7 @@ func _ready() -> void:
 	camera.position.y = 1.62
 	camera.fov = 76
 	add_child(camera)
+	camera.make_current()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
