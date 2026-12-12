@@ -180,5 +180,12 @@ public sealed class TACTIXGame : MonoBehaviour
         }
     }
 
+    public void PauseFromPlayer()
+    {
+        paused = true;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
     public bool IsPlaying => started && !paused;
 }
