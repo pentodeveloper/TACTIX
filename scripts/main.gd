@@ -119,7 +119,7 @@ func _spawn_drones() -> void:
 func _setup_player() -> void:
 	player = CharacterBody3D.new()
 	player.set_script(PLAYER_SCRIPT)
-	player.position = Vector3(0, 1.7, 8)
+	player.position = Vector3(0, 0.1, 8)
 	add_child(player)
 
 func _setup_ui() -> void:
